@@ -1,23 +1,24 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
-export function ModeToggle() {
-  const { theme, setTheme } = useTheme();
+export function ModeToggle({ className }: { className?: string }) {
+  const { resolvedTheme, setTheme } = useTheme();
 
   return (
-    <Button
-      variant="ghost"
+    <button
       type="button"
-      size="icon"
-      className="px-2"
       aria-label="Alternar tema"
-      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      className={cn(
+        "inline-flex items-center justify-center cursor-pointer text-muted-foreground hover:text-foreground transition-colors",
+        className
+      )}
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
-      <Sun className="h-[1.2rem] w-[1.2rem] text-neutral-800 dark:hidden dark:text-neutral-200" />
-      <Moon className="hidden h-[1.2rem] w-[1.2rem] text-neutral-800 dark:block dark:text-neutral-200" />
-    </Button>
+      <Sun className="size-full dark:hidden" />
+      <Moon className="hidden size-full dark:block" />
+    </button>
   );
 }

@@ -93,11 +93,12 @@ export function GitHubProjectsGrid({
   }, [username, limit]);
 
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-200 mx-auto">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-200 mx-auto auto-rows-fr">
       {projects?.map((project, id) => (
         <BlurFade
           key={`${project.title}-${id}`}
           delay={blurFadeDelay * 12 + id * 0.05}
+          className="h-full"
         >
           <ProjectCard
             href={project.href}
