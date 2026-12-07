@@ -23,14 +23,15 @@ export function GitHubCalendarBlock({ username }: Props) {
   }
 
   return (
-    <div className="flex w-full flex-col items-center justify-center overflow-hidden rounded-xl border bg-card p-4 shadow-xs">
-      <div className="w-full overflow-x-auto flex justify-center py-2">
+    <div className="flex w-full flex-col items-center justify-center overflow-hidden rounded-xl border bg-card p-3 sm:p-4 shadow-xs">
+      <div className="w-full flex justify-center py-1 [&_article]:w-full [&_svg]:w-full [&_svg]:h-auto [&_div]:overflow-visible">
         <GitHubCalendar
           username={username}
           colorScheme={resolvedTheme === "dark" ? "dark" : "light"}
-          fontSize={12}
-          blockSize={11}
-          blockMargin={4}
+          fontSize={11}
+          blockSize={9}
+          blockMargin={2}
+          blockRadius={2}
           labels={{
             totalCount: "{{count}} contribuições no último ano",
           }}
