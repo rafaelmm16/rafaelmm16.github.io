@@ -1,14 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useLanguage } from "@/components/language-provider";
 import BlurFade from "@/components/magicui/blur-fade";
 import { Icons } from "@/components/icons";
 import { ProjectCard } from "@/components/project-card";
 import {
   GitHubRepo,
   mapReposToProjects,
+  ProjectCategory,
   ProjectItem,
 } from "@/data/github";
+import { cn } from "@/lib/utils";
 
 interface GitHubProjectsGridProps {
   initialProjects: ProjectItem[];
@@ -17,7 +20,7 @@ interface GitHubProjectsGridProps {
   blurFadeDelay?: number;
 }
 
-const CACHE_TTL_MS = 2 * 60 * 1000; // 2 minutos
+const CACHE_TTL_MS = 2 * 60 * 1000;
 
 export function GitHubProjectsGrid({
   initialProjects,
@@ -25,11 +28,15 @@ export function GitHubProjectsGrid({
   limit = 10,
   blurFadeDelay = 0.04,
 }: GitHubProjectsGridProps) {
+  const { locale } = useLanguage();
   const [projects, setProjects] = useState<ProjectItem[]>(initialProjects);
+  const [selectedCategory, setSelectedCategory] = useState<
+    "all" | ProjectCategory
+  >("all");
 
   useEffect(() => {
     const controller = new AbortController();
-    const cacheKey = `gh_projects_${username}_${limit}`;
+    const cacheKey = `gh_projects_v2_${username}_${limit}`;
 
     async function syncGithubProjects() {
       try {
@@ -92,35 +99,94 @@ export function GitHubProjectsGrid({
     return () => controller.abort();
   }, [username, limit]);
 
+  const categoryLabels: Record<"all" | ProjectCategory, string> = {
+    all: locale === "pt" ? "Todos" : "All",
+    web: "Web",
+    mobile: "Mobile",
+    automation: locale === "pt" ? "Automação & TI" : "Automation & IT",
+    other: locale === "pt" ? "Outros" : "Other",
+  };
+
+  const availableCategories = useMemo(() => {
+    const counts = new Map<ProjectCategory, number>();
+    for (const p of projects) {
+      counts.set(p.category, (counts.get(p.category) || 0) + 1);
+    }
+    const ordered: ProjectCategory[] = ["web", "mobile", "automation", "other"];
+    return ordered
+      .filter((cat) => (counts.get(cat) || 0) > 0)
+      .map((cat) => ({ key: cat, count: counts.get(cat) || 0 }));
+  }, [projects]);
+
+  const filteredProjects = useMemo(() => {
+    if (selectedCategory === "all") return projects;
+    return projects.filter((p) => p.category === selectedCategory);
+  }, [projects, selectedCategory]);
+
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-200 mx-auto auto-rows-fr">
-      {projects?.map((project, id) => (
-        <BlurFade
-          key={`${project.title}-${id}`}
-          delay={blurFadeDelay * 12 + id * 0.05}
-          className="h-full"
-        >
-          <ProjectCard
-            href={project.href}
-            title={project.title}
-            description={project.description}
-            dates={project.dates}
-            tags={project.technologies}
-            image={project.image}
-            video={project.video}
-            links={project.links.map((link) => ({
-              type: link.type,
-              href: link.href,
-              icon:
-                link.iconType === "github" ? (
-                  <Icons.github className="size-3" />
-                ) : (
-                  <Icons.globe className="size-3" />
-                ),
-            }))}
-          />
-        </BlurFade>
-      ))}
+    <div className="flex flex-col gap-5 w-full">
+      {availableCategories.length > 1 && (
+        <div className="flex flex-wrap items-center justify-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setSelectedCategory("all")}
+            className={cn(
+              "text-xs font-medium px-3 py-1.5 rounded-xl border transition-colors cursor-pointer",
+              selectedCategory === "all"
+                ? "bg-primary text-primary-foreground border-primary"
+                : "bg-background text-muted-foreground border-border hover:text-foreground hover:bg-muted"
+            )}
+          >
+            {categoryLabels.all} ({projects.length})
+          </button>
+          {availableCategories.map(({ key, count }) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setSelectedCategory(key)}
+              className={cn(
+                "text-xs font-medium px-3 py-1.5 rounded-xl border transition-colors cursor-pointer",
+                selectedCategory === key
+                  ? "bg-primary text-primary-foreground border-primary"
+                  : "bg-background text-muted-foreground border-border hover:text-foreground hover:bg-muted"
+              )}
+            >
+              {categoryLabels[key]} ({count})
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-200 mx-auto auto-rows-fr w-full">
+        {filteredProjects.map((project, id) => (
+          <BlurFade
+            key={`${project.title}-${id}`}
+            delay={blurFadeDelay * 2 + id * 0.04}
+            className="h-full"
+          >
+            <ProjectCard
+              href={project.href}
+              title={project.title}
+              description={project.description}
+              dates={project.dates}
+              tags={project.technologies}
+              image={project.image}
+              video={project.video}
+              stars={project.stars}
+              links={project.links.map((link) => ({
+                type: link.type,
+                href: link.href,
+                icon:
+                  link.iconType === "github" ? (
+                    <Icons.github className="size-3" />
+                  ) : (
+                    <Icons.globe className="size-3" />
+                  ),
+              }))}
+            />
+          </BlurFade>
+        ))}
+      </div>
     </div>
   );
 }

@@ -273,7 +273,7 @@ export const DATA = {
         },
       ],
       image: "",
-      video: "",
+      video: "/Cook-App.mp4",
     },
     {
       title: "College — Disciplinas da Faculdade",

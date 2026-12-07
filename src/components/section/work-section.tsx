@@ -2,6 +2,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { useLanguage } from "@/components/language-provider";
 import {
   Accordion,
   AccordionContent,
@@ -9,7 +11,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { DATA } from "@/data/resume";
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronRight, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 function LogoImage({ src, alt }: { src: string; alt: string }) {
@@ -40,10 +42,23 @@ function LogoImage({ src, alt }: { src: string; alt: string }) {
 }
 
 export default function WorkSection() {
+  const { locale } = useLanguage();
+  const defaultOpenKey = DATA.work[0] ? `${DATA.work[0].company}-0` : undefined;
+
   return (
-    <Accordion type="single" collapsible className="w-full grid gap-6">
+    <Accordion
+      type="single"
+      collapsible
+      defaultValue={defaultOpenKey}
+      className="w-full grid gap-6"
+    >
       {DATA.work.map((work, index) => {
         const itemKey = `${work.company}-${index}`;
+        const endLabel =
+          work.end === "Atualmente" && locale === "en"
+            ? "Present"
+            : (work.end ?? (locale === "pt" ? "Atualmente" : "Present"));
+
         return (
           <AccordionItem
             key={itemKey}
@@ -82,13 +97,32 @@ export default function WorkSection() {
                 </div>
                 <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
                   <span>
-                    {work.start} - {work.end ?? "Atualmente"}
+                    {work.start} - {endLabel}
                   </span>
                 </div>
               </div>
             </AccordionTrigger>
-            <AccordionContent className="p-0 ml-11 md:ml-13 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              {work.description}
+            <AccordionContent className="p-0 ml-11 md:ml-13 text-xs sm:text-sm text-muted-foreground leading-relaxed space-y-2">
+              <p>{work.description}</p>
+              <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground/80">
+                {work.location && (
+                  <span className="inline-flex items-center gap-1">
+                    <MapPin className="size-3" />
+                    {work.location}
+                  </span>
+                )}
+                {work.href && (
+                  <Link
+                    href={work.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-foreground/80 hover:text-foreground hover:underline underline-offset-4"
+                  >
+                    {locale === "pt" ? "Visitar site" : "Visit website"}
+                    <ArrowUpRight className="size-3" />
+                  </Link>
+                )}
+              </div>
             </AccordionContent>
           </AccordionItem>
         );

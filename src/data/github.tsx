@@ -1,5 +1,7 @@
 import { DATA } from "@/data/resume";
 
+export type ProjectCategory = "web" | "mobile" | "automation" | "other";
+
 export interface GitHubRepo {
   id: number;
   name: string;
@@ -33,6 +35,9 @@ export interface ProjectItem {
   links: readonly ProjectLinkItem[];
   image?: string;
   video?: string;
+  stars?: number;
+  language?: string | null;
+  category: ProjectCategory;
 }
 
 function formatDate(dateString: string): string {
@@ -46,6 +51,52 @@ function formatDate(dateString: string): string {
   } catch {
     return dateString;
   }
+}
+
+export function inferProjectCategory(
+  technologies: readonly string[],
+  title: string,
+  description: string
+): ProjectCategory {
+  const haystack = [...technologies, title, description]
+    .join(" ")
+    .toLowerCase();
+
+  if (
+    haystack.includes("react native") ||
+    haystack.includes("expo") ||
+    haystack.includes("android") ||
+    haystack.includes("mobile") ||
+    haystack.includes("nativewind")
+  ) {
+    return "mobile";
+  }
+
+  if (
+    haystack.includes("active directory") ||
+    haystack.includes("powershell") ||
+    haystack.includes("winrm") ||
+    haystack.includes("python") ||
+    haystack.includes("monitoramento") ||
+    haystack.includes("automação")
+  ) {
+    return "automation";
+  }
+
+  if (
+    haystack.includes("next.js") ||
+    haystack.includes("react") ||
+    haystack.includes("html") ||
+    haystack.includes("css") ||
+    haystack.includes("tailwind") ||
+    haystack.includes("typescript") ||
+    haystack.includes("javascript") ||
+    haystack.includes("web")
+  ) {
+    return "web";
+  }
+
+  return "other";
 }
 
 function findCuratedProject(repo: GitHubRepo) {
@@ -85,6 +136,9 @@ function getFallbackProjects(limit: number): ProjectItem[] {
     })),
     image: p.image,
     video: p.video,
+    stars: 0,
+    language: p.technologies[0] ?? null,
+    category: inferProjectCategory(p.technologies, p.title, p.description),
   }));
 }
 
@@ -93,8 +147,6 @@ export function mapReposToProjects(
   username: string = "rafaelmm16",
   limit: number = 10
 ): ProjectItem[] {
-  // Filtra repositórios que não devem aparecer na vitrine de projetos
-  // (forks, arquivados, repo de perfil e próprio portfólio)
   const ignoredRepos = new Set([
     username.toLowerCase(),
     `${username.toLowerCase()}.github.io`,
@@ -136,8 +188,6 @@ export function mapReposToProjects(
 
     const formattedTitle = repo.name.replace(/[-_]/g, " ");
 
-    // Prioriza as tecnologias curadas em DATA.projects (que são mais completas),
-    // mesclando com os tópicos do GitHub se necessário
     const technologies =
       existingMatch && existingMatch.technologies.length > 0
         ? existingMatch.technologies
@@ -145,22 +195,28 @@ export function mapReposToProjects(
           ? githubTechnologies
           : ["GitHub"];
 
+    const title = existingMatch?.title || formattedTitle;
+    const description =
+      existingMatch?.description ||
+      repo.description ||
+      "Projeto desenvolvido e disponível no GitHub.";
+
     const item: ProjectItem = {
-      title: existingMatch?.title || formattedTitle,
+      title,
       href:
         repo.homepage && repo.homepage.trim().startsWith("http")
           ? repo.homepage.trim()
           : existingMatch?.href || repo.html_url,
       dates: formatDate(repo.pushed_at),
       active: true,
-      description:
-        existingMatch?.description ||
-        repo.description ||
-        "Projeto desenvolvido e disponível no GitHub.",
+      description,
       technologies,
       links,
       image: existingMatch?.image || "",
       video: existingMatch?.video || "",
+      stars: repo.stargazers_count ?? 0,
+      language: repo.language,
+      category: inferProjectCategory(technologies, title, description),
     };
 
     return {
@@ -170,8 +226,6 @@ export function mapReposToProjects(
     };
   });
 
-  // Ordena priorizando os projetos em destaque (na ordem definida em DATA.projects)
-  // seguidos pelos demais repositórios mais recentes do GitHub
   mapped.sort((a, b) => {
     if (a.curatedIndex !== -1 && b.curatedIndex !== -1) {
       return a.curatedIndex - b.curatedIndex;

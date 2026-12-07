@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { GitHubCalendar } from "react-github-calendar";
+import { useLanguage } from "@/components/language-provider";
 
 interface Props {
   username: string;
@@ -10,6 +11,7 @@ interface Props {
 
 export function GitHubCalendarBlock({ username }: Props) {
   const { resolvedTheme } = useTheme();
+  const { locale } = useLanguage();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -33,7 +35,10 @@ export function GitHubCalendarBlock({ username }: Props) {
           blockMargin={2}
           blockRadius={2}
           labels={{
-            totalCount: "{{count}} contribuições no último ano",
+            totalCount:
+              locale === "pt"
+                ? "{{count}} contribuições no último ano"
+                : "{{count}} contributions in the last year",
           }}
         />
       </div>

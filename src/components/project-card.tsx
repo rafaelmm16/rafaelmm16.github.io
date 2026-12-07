@@ -3,7 +3,7 @@
 
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { ArrowUpRight, FolderGit2, GlobeIcon } from "lucide-react";
+import { ArrowUpRight, FolderGit2, GlobeIcon, Star } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import Markdown from "react-markdown";
@@ -71,6 +71,7 @@ interface Props {
   link?: string;
   image?: string;
   video?: string;
+  stars?: number;
   links?: readonly {
     icon?: React.ReactNode;
     type: string;
@@ -87,6 +88,7 @@ export function ProjectCard({
   tags,
   image,
   video,
+  stars,
   links,
   className,
 }: Props) {
@@ -146,9 +148,15 @@ export function ProjectCard({
         <div className="flex items-start justify-between gap-2">
           <div className="flex flex-col gap-1">
             <h3 className="font-semibold leading-snug">{title}</h3>
-            <time className="text-xs text-muted-foreground tabular-nums">
-              {dates}
-            </time>
+            <div className="flex items-center gap-2 text-xs text-muted-foreground tabular-nums">
+              <time>{dates}</time>
+              {typeof stars === "number" && stars > 0 && (
+                <span className="inline-flex items-center gap-0.5 text-amber-600 dark:text-amber-400 font-medium">
+                  <Star className="size-3 fill-current" />
+                  {stars}
+                </span>
+              )}
+            </div>
           </div>
           {hasValidLink && (
             <Link

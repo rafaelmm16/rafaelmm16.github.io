@@ -1,7 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
+"use client";
+
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { Award } from "lucide-react";
+import { useLanguage } from "@/components/language-provider";
 import { DATA } from "@/data/resume";
 import {
   Timeline,
@@ -10,6 +13,7 @@ import {
 } from "@/components/timeline";
 
 export default function CertificatesSection() {
+  const { locale } = useLanguage();
   if (!DATA.certificates?.length) return null;
 
   return (
@@ -20,18 +24,23 @@ export default function CertificatesSection() {
             <div className="flex-1 h-px bg-linear-to-r from-transparent from-5% via-border via-95% to-transparent" />
             <div className="border bg-primary z-10 rounded-xl px-4 py-1">
               <span className="text-primary-foreground text-sm font-medium">
-                Certificados & Cursos
+                {locale === "pt"
+                  ? "Certificados & Cursos"
+                  : "Certificates & Courses"}
               </span>
             </div>
             <div className="flex-1 h-px bg-linear-to-l from-transparent from-5% via-border via-95% to-transparent" />
           </div>
           <div className="flex flex-col gap-y-2 items-center justify-center">
             <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl text-center">
-              Formação complementar
+              {locale === "pt"
+                ? "Formação complementar"
+                : "Continuous learning"}
             </h2>
             <p className="text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed text-balance text-center">
-              Imersões práticas, formações técnicas e trilhas de especialização
-              ao longo da minha jornada.
+              {locale === "pt"
+                ? "Imersões práticas, formações técnicas e trilhas de especialização ao longo da minha jornada."
+                : "Hands-on bootcamps, technical courses, and specialization tracks along my journey."}
             </p>
           </div>
         </div>

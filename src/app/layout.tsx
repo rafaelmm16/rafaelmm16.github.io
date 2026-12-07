@@ -1,4 +1,5 @@
 import Navbar from "@/components/navbar";
+import { LanguageProvider } from "@/components/language-provider";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -20,6 +21,8 @@ const geistMono = Geist_Mono({
   variable: "--font-mono",
 });
 
+const baseUrl = DATA.url.replace(/\/$/, "");
+
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
@@ -34,6 +37,14 @@ export const metadata: Metadata = {
     siteName: `${DATA.name}`,
     locale: "pt_BR",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: `${DATA.name} — Portfólio`,
+      },
+    ],
   },
   robots: {
     index: true,
@@ -48,8 +59,31 @@ export const metadata: Metadata = {
   },
   twitter: {
     title: `${DATA.name}`,
+    description: DATA.description,
     card: "summary_large_image",
+    images: ["/og-image.png"],
   },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: DATA.name,
+  url: baseUrl,
+  image: `${baseUrl}${DATA.avatarUrl}`,
+  email: `mailto:${DATA.contact.email}`,
+  jobTitle: "Desenvolvedor Web & Mobile e Técnico em Informática",
+  description: DATA.description,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "São Mateus",
+    addressRegion: "ES",
+    addressCountry: "BR",
+  },
+  sameAs: [
+    DATA.contact.social.GitHub.url,
+    DATA.contact.social.LinkedIn.url,
+  ],
 };
 
 export default function RootLayout({
@@ -66,25 +100,31 @@ export default function RootLayout({
           geistMono.variable
         )}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <ThemeProvider attribute="class" defaultTheme="light">
-          <TooltipProvider delayDuration={0}>
-            <div className="pointer-events-none absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">
-              <FlickeringGrid
-                className="h-full w-full"
-                squareSize={2}
-                gridGap={2}
-                style={{
-                  maskImage: "linear-gradient(to bottom, black, transparent)",
-                  WebkitMaskImage:
-                    "linear-gradient(to bottom, black, transparent)",
-                }}
-              />
-            </div>
-            <div className="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6">
-              {children}
-            </div>
-            <Navbar />
-          </TooltipProvider>
+          <LanguageProvider>
+            <TooltipProvider delayDuration={0}>
+              <div className="pointer-events-none absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">
+                <FlickeringGrid
+                  className="h-full w-full"
+                  squareSize={2}
+                  gridGap={2}
+                  style={{
+                    maskImage: "linear-gradient(to bottom, black, transparent)",
+                    WebkitMaskImage:
+                      "linear-gradient(to bottom, black, transparent)",
+                  }}
+                />
+              </div>
+              <div className="relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6">
+                {children}
+              </div>
+              <Navbar />
+            </TooltipProvider>
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>
