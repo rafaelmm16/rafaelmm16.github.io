@@ -1,53 +1,50 @@
 1:"$Sreact.fragment"
 2:"/_next/static/chunks/1ntshm7jco5_0.js"
-3:"/_next/static/chunks/09qsd5urwyohl.js"
-4:"/_next/static/chunks/3lwlwljhz12u2.js"
-5:"/_next/static/chunks/2a56m0nfqd-3-.js"
-6:"/_next/static/chunks/2k3sx8xuctbo3.js"
-7:I[27423,["$2","$3","$4","$5","$6"],"ThemeProvider"]
-8:I[46798,["$2","$3","$4","$5","$6"],"TooltipProvider"]
-9:I[66171,["$2","$3","$4","$5","$6"],"FlickeringGrid"]
-a:I[13614,["$2","$3","$4","$5","$6"],"default"]
-b:I[2277,["$2","$3","$4","$5","$6"],"default"]
-c:I[74047,["$2","$3","$4","$5","$6"],""]
-d:I[25682,["$2","$3","$4","$5","$6"],"default"]
-e:I[2874,["$2","$3","$4","$5","$6"],"default"]
-1a:"ViewportBoundary"
-1b:I[1754,["$2","$3","$4","$5","$6"],"$1a"]
-1c:"MetadataBoundary"
-1d:I[1754,["$2","$3","$4","$5","$6"],"$1c"]
-1e:"$Sreact.suspense"
-:HL["/_next/static/chunks/3tdoffye0170g.css","style"]
-10:X
+3:"/_next/static/chunks/2k3sx8xuctbo3.js"
+4:"/_next/static/chunks/1_v-c_rsf5_xd.js"
+5:"/_next/static/chunks/3yzoc7fz5o0w_.js"
+6:"/_next/static/chunks/1iayra0kxoapu.js"
+7:"/_next/static/chunks/15v10-dmdy_kp.js"
+8:I[27423,["$2","$3","$4","$5","$6","$7"],"ThemeProvider"]
+9:"LanguageProvider"
+a:I[36908,["$2","$3","$4","$5","$6","$7"],"$9"]
+b:I[46798,["$2","$3","$4","$5","$6","$7"],"TooltipProvider"]
+c:I[66171,["$2","$3","$4","$5","$6","$7"],"FlickeringGrid"]
+d:I[13614,["$2","$3","$4","$5","$6","$7"],"default"]
+e:I[2277,["$2","$3","$4","$5","$6","$7"],"default"]
+f:"/_next/static/chunks/1o6jn8xi9g1nd.js"
+10:I[29306,["$2","$3","$4","$5","$6","$7","$f"],"default"]
+11:I[2874,["$2","$3","$4","$5","$6","$7"],"default"]
+18:I[93070,["$2","$3","$4","$5","$6","$7"],"ClientPageRoot"]
+1b:I[1754,["$2","$3","$4","$5","$6","$7"],"OutletBoundary"]
+1c:"$Sreact.suspense"
+1f:"ViewportBoundary"
+20:I[1754,["$2","$3","$4","$5","$6","$7"],"$1f"]
+21:"MetadataBoundary"
+22:I[1754,["$2","$3","$4","$5","$6","$7"],"$21"]
+:HL["/_next/static/chunks/0e6-7_8jpgwdt.css","style"]
 13:X
+16:X
+16:C
+17:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L18",null,{"Component":"$10","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@19","$@1a"]}}],[["$","script","script-0",{"src":"/_next/static/chunks/1o6jn8xi9g1nd.js","async":true}]],["$","$L1b",null,{"children":["$","$1c",null,{"name":"Next.MetadataOutlet","children":"$@1d"}]}]]}],"p":"$@1e","v":null,"s":"$13"}}]]
+14:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$Ld",null,{"parallelRouterKey":"children","template":["$","$Le",null,{}]}]]}],"p":"$@15","v":"$16","s":"$13"},"c":"$Q17"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0e6-7_8jpgwdt.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/1ntshm7jco5_0.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/2k3sx8xuctbo3.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/1_v-c_rsf5_xd.js","async":true}],["$","script","script-3",{"src":"/_next/static/chunks/3yzoc7fz5o0w_.js","async":true}],["$","script","script-4",{"src":"/_next/static/chunks/1iayra0kxoapu.js","async":true}],["$","script","script-5",{"src":"/_next/static/chunks/15v10-dmdy_kp.js","async":true}]],["$","html",null,{"lang":"pt-BR","suppressHydrationWarning":true,"children":["$","body",null,{"className":"min-h-screen bg-background font-sans antialiased text-foreground relative rTGU2W_variable uIW-CG_variable","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"name\":\"Rafael Merlo Mendes\",\"url\":\"https://rafaelmm16.github.io\",\"image\":\"https://rafaelmm16.github.io/me.png\",\"email\":\"mailto:rafael.merlomendes@gmail.com\",\"jobTitle\":\"Desenvolvedor Web & Mobile e Técnico em Informática\",\"description\":\"Técnico em Informática com foco em Desenvolvimento Web e Mobile (React, Next.js, React Native, TypeScript) e Suporte/Infraestrutura de TI. Formando em Sistemas de Informação.\",\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"São Mateus\",\"addressRegion\":\"ES\",\"addressCountry\":\"BR\"},\"sameAs\":[\"https://github.com/rafaelmm16\",\"https://www.linkedin.com/in/rafael-merlo-mendes-b0427a142/\"]}"}}],["$","$L8",null,{"attribute":"class","defaultTheme":"light","children":["$","$La",null,{"children":["$","$Lb",null,{"delayDuration":0,"children":[["$","div",null,{"className":"pointer-events-none absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0","children":["$","$Lc",null,{"className":"h-full w-full","squareSize":2,"gridGap":2,"style":{"maskImage":"linear-gradient(to bottom, black, transparent)","WebkitMaskImage":"linear-gradient(to bottom, black, transparent)"}}]}],["$","div",null,{"className":"relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6","children":["$","$Ld",null,{"parallelRouterKey":"children","template":["$","$Le",null,{}],"notFound":[["$","$L10",null,{}],[]]}]}],["$","$L11",null,{}]]}]}]}]]}]}]]}],"p":"$@12","v":null,"s":"$13"},"c":"$Q14"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L20",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L22",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Rafael Merlo Mendes"}],["$","meta","1",{"name":"description","content":"Técnico em Informática com foco em Desenvolvimento Web e Mobile (React, Next.js, React Native, TypeScript) e Suporte/Infraestrutura de TI. Formando em Sistemas de Informação."}],["$","meta","2",{"name":"robots","content":"index, follow"}],["$","meta","3",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}],["$","meta","4",{"property":"og:title","content":"Rafael Merlo Mendes"}],["$","meta","5",{"property":"og:description","content":"Técnico em Informática com foco em Desenvolvimento Web e Mobile (React, Next.js, React Native, TypeScript) e Suporte/Infraestrutura de TI. Formando em Sistemas de Informação."}],["$","meta","6",{"property":"og:url","content":"https://rafaelmm16.github.io"}],["$","meta","7",{"property":"og:site_name","content":"Rafael Merlo Mendes"}],["$","meta","8",{"property":"og:locale","content":"pt_BR"}],["$","meta","9",{"property":"og:image","content":"https://rafaelmm16.github.io/og-image.png"}],["$","meta","10",{"property":"og:image:width","content":"1200"}],["$","meta","11",{"property":"og:image:height","content":"630"}],["$","meta","12",{"property":"og:image:alt","content":"Rafael Merlo Mendes — Portfólio"}],["$","meta","13",{"property":"og:type","content":"website"}],"$L23","$L24","$L25","$L26","$L27","$L28"]}]}],null]}],"$L29"]}],"p":"$@2a","v":null,"s":"$13"}},"a":"$@2b","u":"$@2c","b":"8MQGtOdYnDa_ZmYdTEaPd"}
+2d:I[61279,["$2","$3","$4","$5","$6","$7"],"IconMark"]
+19:{}
+1a:"$17:0:1:d:r:props:children:0:props:serverProvidedParams:params"
+1d:null
+23:["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}]
+24:["$","meta","15",{"name":"twitter:title","content":"Rafael Merlo Mendes"}]
+25:["$","meta","16",{"name":"twitter:description","content":"Técnico em Informática com foco em Desenvolvimento Web e Mobile (React, Next.js, React Native, TypeScript) e Suporte/Infraestrutura de TI. Formando em Sistemas de Informação."}]
+26:["$","meta","17",{"name":"twitter:image","content":"https://rafaelmm16.github.io/og-image.png"}]
+27:["$","link","18",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}]
+28:["$","$L2d","19",{}]
+29:["$","meta",null,{"name":"next-size-adjust","content":""}]
+13:300
+2c:true
 13:C
-14:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"min-h-[calc(100vh-12rem)] flex flex-col","children":["$","div",null,{"className":"flex-1 flex items-center justify-center p-8","children":["$","div",null,{"className":"flex flex-col items-center text-center max-w-md relative","children":[["$","h1",null,{"className":"text-[160px] sm:text-[200px] font-semibold font-mono bg-linear-to-b from-primary/30 to-secondary/10 text-transparent bg-clip-text absolute -top-36 sm:-top-40 left-1/2 -translate-x-1/2 mask-[linear-gradient(to_bottom,black,black_20%,transparent_80%)] tracking-tighter uppercase select-none pointer-events-none","children":"404"}],"$L15","$L16","$L17"]}]}]}],null,"$L18"]}],"p":"$@19","v":null,"s":"$10"}}]]
-11:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$La",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}]}]]}],"p":"$@12","v":"$13","s":"$10"},"c":"$Q14"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3tdoffye0170g.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/1ntshm7jco5_0.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/09qsd5urwyohl.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/3lwlwljhz12u2.js","async":true}],["$","script","script-3",{"src":"/_next/static/chunks/2a56m0nfqd-3-.js","async":true}],["$","script","script-4",{"src":"/_next/static/chunks/2k3sx8xuctbo3.js","async":true}]],["$","html",null,{"lang":"pt-BR","suppressHydrationWarning":true,"children":["$","body",null,{"className":"min-h-screen bg-background font-sans antialiased text-foreground relative rTGU2W_variable uIW-CG_variable","children":["$","$L7",null,{"attribute":"class","defaultTheme":"light","children":["$","$L8",null,{"delayDuration":0,"children":[["$","div",null,{"className":"pointer-events-none absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0","children":["$","$L9",null,{"className":"h-full w-full","squareSize":2,"gridGap":2,"style":{"maskImage":"linear-gradient(to bottom, black, transparent)","WebkitMaskImage":"linear-gradient(to bottom, black, transparent)"}}]}],["$","div",null,{"className":"relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6","children":["$","$La",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}],"notFound":[["$","div",null,{"className":"min-h-[calc(100vh-12rem)] flex flex-col","children":["$","div",null,{"className":"flex-1 flex items-center justify-center p-8","children":["$","div",null,{"className":"flex flex-col items-center text-center max-w-md relative","children":[["$","h1",null,{"className":"text-[160px] sm:text-[200px] font-semibold font-mono bg-linear-to-b from-primary/30 to-secondary/10 text-transparent bg-clip-text absolute -top-36 sm:-top-40 left-1/2 -translate-x-1/2 mask-[linear-gradient(to_bottom,black,black_20%,transparent_80%)] tracking-tighter uppercase select-none pointer-events-none","children":"404"}],["$","h2",null,{"className":"text-3xl sm:text-4xl tracking-tight font-semibold text-foreground mb-2 relative z-10","children":"Página não encontrada"}],["$","p",null,{"className":"text-muted-foreground mb-8 text-balance tracking-tight font-medium relative z-10","children":"A página que você está procurando não existe ou foi movida."}],["$","div",null,{"className":"flex flex-col sm:flex-row gap-3 relative z-10","children":["$","$Lc",null,{"href":"/","children":["$","button",null,{"className":"inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 gap-2 cursor-pointer","children":[["$","$Ld",null,{"icon":{"name":"house","size":24,"node":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8","key":"5wwlr5"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z","key":"r6nss1"}]],"aliases":["home"]},"className":"h-4 w-4"}],"Voltar ao Início"]}]}]}]]}]}]}],[]]}]}],["$","$Le",null,{}]]}]}]}]}]]}],"p":"$@f","v":null,"s":"$10"},"c":"$Q11"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Rafael Merlo Mendes"}],["$","meta","1",{"name":"description","content":"Técnico em Informática com foco em Desenvolvimento Web e Mobile (React, Next.js, React Native, TypeScript) e Suporte/Infraestrutura de TI. Formando em Sistemas de Informação."}],["$","meta","2",{"name":"robots","content":"index, follow"}],["$","meta","3",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}],"$L1f","$L20","$L21","$L22","$L23","$L24","$L25","$L26","$L27","$L28","$L29"]}]}],null]}],"$L2a"]}],"p":"$@2b","v":null,"s":"$10"}},"a":"$@2c","u":"$@2d","b":"J8j926E7dnorh1-oHkr-7"}
-2e:I[1754,["$2","$3","$4","$5","$6"],"OutletBoundary"]
-30:I[61279,["$2","$3","$4","$5","$6"],"IconMark"]
-15:["$","h2",null,{"className":"text-3xl sm:text-4xl tracking-tight font-semibold text-foreground mb-2 relative z-10","children":"Página não encontrada"}]
-16:["$","p",null,{"className":"text-muted-foreground mb-8 text-balance tracking-tight font-medium relative z-10","children":"A página que você está procurando não existe ou foi movida."}]
-17:["$","div",null,{"className":"flex flex-col sm:flex-row gap-3 relative z-10","children":["$","$Lc",null,{"href":"/","children":["$","button",null,{"className":"inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground h-9 px-4 py-2 gap-2 cursor-pointer","children":[["$","$Ld",null,{"icon":"$0:t:t:d:r:props:children:1:props:children:props:children:props:children:props:children:1:props:children:props:notFound:0:props:children:props:children:props:children:3:props:children:props:children:props:children:0:props:icon","className":"h-4 w-4"}],"Voltar ao Início"]}]}]}]
-18:["$","$L2e",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@2f"}]}]
-1f:["$","meta","4",{"property":"og:title","content":"Rafael Merlo Mendes"}]
-20:["$","meta","5",{"property":"og:description","content":"Técnico em Informática com foco em Desenvolvimento Web e Mobile (React, Next.js, React Native, TypeScript) e Suporte/Infraestrutura de TI. Formando em Sistemas de Informação."}]
-21:["$","meta","6",{"property":"og:url","content":"https://rafaelmm16.github.io"}]
-22:["$","meta","7",{"property":"og:site_name","content":"Rafael Merlo Mendes"}]
-23:["$","meta","8",{"property":"og:locale","content":"pt_BR"}]
-24:["$","meta","9",{"property":"og:type","content":"website"}]
-25:["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}]
-26:["$","meta","11",{"name":"twitter:title","content":"Rafael Merlo Mendes"}]
-27:["$","meta","12",{"name":"twitter:description","content":"Técnico em Informática com foco em Desenvolvimento Web e Mobile (React, Next.js, React Native, TypeScript) e Suporte/Infraestrutura de TI. Formando em Sistemas de Informação."}]
-28:["$","link","13",{"rel":"icon","href":"/favicon.ico?favicon.2vob68tjqpejf.ico","sizes":"256x256","type":"image/x-icon"}]
-29:["$","$L30","14",{}]
-2a:["$","meta",null,{"name":"next-size-adjust","content":""}]
-10:300
-2f:null
-2d:true
-10:C
-2c:0
+2b:0
+15:"$undefined"
 12:"$undefined"
-f:"$undefined"
-2b:"$undefined"
-19:"$undefined"
+2a:"$undefined"
+1e:"$undefined"
