@@ -1,5 +1,5 @@
 import { Icons } from "@/components/icons";
-import { HomeIcon } from "lucide-react";
+import { GitCommitHorizontal, HomeIcon } from "lucide-react";
 
 export const DATA = {
   name: "Rafael Merlo Mendes",
@@ -62,6 +62,7 @@ export const DATA = {
   ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
+    { href: "/commits", icon: GitCommitHorizontal, label: "Commits" },
   ],
   contact: {
     email: "rafael.merlomendes@gmail.com",

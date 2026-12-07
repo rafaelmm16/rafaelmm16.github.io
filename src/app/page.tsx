@@ -202,16 +202,25 @@ export default async function Page() {
       <section id="github-activity">
         <div className="flex min-h-0 flex-col gap-y-3">
           <BlurFade delay={BLUR_FADE_DELAY * 11}>
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <h2 className="text-xl font-bold">Atividade no GitHub</h2>
-              <Link
-                href="https://github.com/rafaelmm16"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs text-muted-foreground hover:underline"
-              >
-                @rafaelmm16
-              </Link>
+              <div className="flex items-center gap-3">
+                <Link
+                  href="/commits"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-foreground hover:underline underline-offset-4"
+                >
+                  Ver commits
+                  <ArrowUpRight className="size-3.5" />
+                </Link>
+                <Link
+                  href="https://github.com/rafaelmm16"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-muted-foreground hover:underline"
+                >
+                  @rafaelmm16
+                </Link>
+              </div>
             </div>
           </BlurFade>
           <BlurFade delay={BLUR_FADE_DELAY * 12}>

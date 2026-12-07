@@ -189,12 +189,20 @@ export async function getGithubProjects(
   limit: number = 8
 ): Promise<ProjectItem[]> {
   try {
+    const headers: Record<string, string> = {
+      Accept: "application/vnd.github.v3+json",
+      "User-Agent": "rafaelmm16-portfolio",
+    };
+
+    const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
+    }
+
     const res = await fetch(
       `https://api.github.com/users/${username}/repos?sort=pushed&per_page=100`,
       {
-        headers: {
-          Accept: "application/vnd.github.v3+json",
-        },
+        headers,
         next: { revalidate: 3600 },
       }
     );

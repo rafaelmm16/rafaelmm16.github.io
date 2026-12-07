@@ -18,8 +18,9 @@ Portfólio moderno, responsivo e interativo, desenvolvido com Next.js 16 (Turbop
 - **⚡ Performance & Static Export:** Desenvolvido em Next.js 16 com Turbopack gerando build 100% estático (`output: 'export'`), ideal para o GitHub Pages.
 - **🎨 Design Moderno & Acessível:** Interface limpa construída com Tailwind CSS v4, componentes Radix UI e ícones Lucide.
 - **🌓 Suporte a Dark/Light Mode:** Alternância suave de temas claro e escuro persistida via `next-themes`.
-- **✨ Microinterações & Animações:** Efeitos e transições fluidas criadas com Framer Motion.
-- **🚀 CI/CD Automatizado:** Pipeline no GitHub Actions que compila e publica automaticamente a branch `main` no GitHub Pages.
+- **✨ Microinterações & Animações:** Efeitos e transições fluidas criadas com Motion e Magic UI.
+- **📊 Histórico de Commits Automatizado:** Página dedicada (`/commits`) exibindo os commits públicos do perfil do GitHub com busca, filtro por repositório e sincronização diária automática via GitHub Actions.
+- **🚀 CI/CD Automatizado:** Pipeline no GitHub Actions que compila e publica automaticamente a branch `main` e executa uma rotina diária (`cron`) no GitHub Pages.
 
 ---
 
