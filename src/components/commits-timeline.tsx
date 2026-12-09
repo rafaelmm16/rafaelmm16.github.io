@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -36,6 +36,7 @@ const TIME_ZONE = "America/Sao_Paulo";
 const PAGE_SIZE = 25;
 const CHART_DAYS = 14;
 const BLUR_FADE_DELAY = 0.04;
+const CACHE_TTL_MS = 5 * 60 * 1000;
 
 const COMMIT_TYPE_STYLES: Record<string, string> = {
   feat: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
@@ -131,6 +132,69 @@ export function CommitsTimeline({
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
   const [refreshError, setRefreshError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const cacheKey = `gh_commits_${username}`;
+
+    async function syncCommits() {
+      try {
+        const cachedRaw = sessionStorage.getItem(cacheKey);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw) as {
+            timestamp: number;
+            payload: CommitsData;
+          };
+          if (
+            Date.now() - cached.timestamp < CACHE_TTL_MS &&
+            cached.payload?.commits?.length > 0
+          ) {
+            setData(cached.payload);
+            return;
+          }
+        }
+      } catch {
+        // Ignora erro de acesso ao sessionStorage
+      }
+
+      try {
+        const res = await fetch(
+          `https://api.github.com/search/commits?q=author:${encodeURIComponent(username)}&sort=author-date&order=desc&per_page=100`,
+          {
+            headers: {
+              Accept: "application/vnd.github+json",
+            },
+            signal: controller.signal,
+          }
+        );
+
+        if (!res.ok) return;
+
+        const json = await res.json();
+        const fresh = parseSearchCommitsResponse(json);
+        if (fresh.commits.length > 0) {
+          setData(fresh);
+          try {
+            sessionStorage.setItem(
+              cacheKey,
+              JSON.stringify({
+                timestamp: Date.now(),
+                payload: fresh,
+              })
+            );
+          } catch {
+            // Ignora erro de quota/storage
+          }
+        }
+      } catch {
+        // Mantém silenciosamente os dados do build estático em caso de falha ou abort
+      }
+    }
+
+    syncCommits();
+
+    return () => controller.abort();
+  }, [username]);
 
   const repoCounts = useMemo(() => {
     const counts = new Map<string, number>();
