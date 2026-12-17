@@ -46,25 +46,44 @@ export default function WorkSection() {
   const defaultOpenKey = DATA.work[0] ? `${DATA.work[0].company}-0` : undefined;
 
   return (
-    <Accordion
-      type="single"
-      collapsible
-      defaultValue={defaultOpenKey}
-      className="w-full grid gap-6"
-    >
-      {DATA.work.map((work, index) => {
-        const itemKey = `${work.company}-${index}`;
-        const endLabel =
-          work.end === "Atualmente" && locale === "en"
-            ? "Present"
-            : (work.end ?? (locale === "pt" ? "Atualmente" : "Present"));
+    <div className="relative pl-5 sm:pl-6">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-[7px] top-3 bottom-3 w-px bg-linear-to-b from-indigo-500/50 via-border to-transparent"
+      />
+      <Accordion
+        type="single"
+        collapsible
+        defaultValue={defaultOpenKey}
+        className="w-full grid gap-4"
+      >
+        {DATA.work.map((work, index) => {
+          const itemKey = `${work.company}-${index}`;
+          const isCurrent = work.end === "Atualmente" || !work.end;
+          const endLabel =
+            work.end === "Atualmente" && locale === "en"
+              ? "Present"
+              : (work.end ?? (locale === "pt" ? "Atualmente" : "Present"));
 
-        return (
-          <AccordionItem
-            key={itemKey}
-            value={itemKey}
-            className="w-full border-b-0 grid gap-2 rounded-xl p-2.5 -mx-2.5 transition-colors hover:bg-muted/45"
-          >
+          return (
+            <AccordionItem
+              key={itemKey}
+              value={itemKey}
+              className="relative w-full border-b-0 grid gap-2 rounded-xl p-2.5 -mx-2.5 transition-colors hover:bg-muted/45"
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "pointer-events-none absolute -left-[13.5px] sm:-left-[17.5px] top-6 flex size-2.5 items-center justify-center rounded-full ring-4 ring-background",
+                  isCurrent
+                    ? "bg-emerald-500"
+                    : "bg-muted-foreground/40"
+                )}
+              >
+                {isCurrent && (
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                )}
+              </span>
             <AccordionTrigger className="hover:no-underline p-0 cursor-pointer transition-colors rounded-none group [&>svg]:hidden">
               <div className="flex items-center gap-x-3 justify-between w-full text-left">
                 <div className="flex items-center gap-x-3 flex-1 min-w-0">
@@ -127,6 +146,7 @@ export default function WorkSection() {
           </AccordionItem>
         );
       })}
-    </Accordion>
+      </Accordion>
+    </div>
   );
 }

@@ -8,7 +8,7 @@ export const DATA = {
   location: "São Mateus, ES, 29930-590",
   locationLink: "https://www.google.com/maps/place/São+Mateus,+ES",
   description:
-    "Técnico em Informática com foco em Desenvolvimento Web e Mobile (React, Next.js, React Native, TypeScript) e Suporte/Infraestrutura de TI. Formando em Sistemas de Informação.",
+    "Técnico em Informática com foco em Desenvolvimento Web e Mobile (React, Next.js, React Native, TypeScript) e Suporte/Infraestrutura de TI. Bacharel em Sistemas de Informação.",
   summary:
     "Atuo no desenvolvimento de aplicações **Web** e **Mobile** modernas, unindo engenharia de software no ecossistema TypeScript, React, Next.js e React Native (Expo) a uma base sólida em **Infraestrutura, Redes e Suporte de TI**. Durante minha trajetória, passei pelo suporte técnico no Polo UAB São Mateus, coordenação de núcleo na Prefeitura Municipal, administração de redes e Active Directory no IFES (onde também desenvolvi ferramentas de automação e monitoramento em Python/PowerShell) e atuação administrativa na Plena Benefícios.",
   avatarUrl: "/me.png",
@@ -154,7 +154,7 @@ export const DATA = {
     {
       school: "FAESA",
       href: "https://www.faesa.br",
-      degree: "Bacharelado em Sistemas de Informação (Formando)",
+      degree: "Bacharelado em Sistemas de Informação",
       logoUrl: "/faesa.svg",
       start: "2023",
       end: "2026",

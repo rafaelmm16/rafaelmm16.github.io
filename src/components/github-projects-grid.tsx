@@ -6,6 +6,7 @@ import { useLanguage } from "@/components/language-provider";
 import BlurFade from "@/components/magicui/blur-fade";
 import { Icons } from "@/components/icons";
 import { ProjectCard } from "@/components/project-card";
+import { ProjectPreviewModal } from "@/components/project-preview-modal";
 import {
   GitHubRepo,
   mapReposToProjects,
@@ -34,6 +35,7 @@ export function GitHubProjectsGrid({
   const [selectedCategory, setSelectedCategory] = useState<
     "all" | ProjectCategory
   >("all");
+  const [previewProject, setPreviewProject] = useState<ProjectItem | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -181,6 +183,7 @@ export function GitHubProjectsGrid({
               image={project.image}
               video={project.video}
               stars={project.stars}
+              onPreview={() => setPreviewProject(project)}
               links={project.links.map((link) => ({
                 type: link.type,
                 href: link.href,
@@ -195,6 +198,10 @@ export function GitHubProjectsGrid({
           </BlurFade>
         ))}
       </div>
+      <ProjectPreviewModal
+        project={previewProject}
+        onClose={() => setPreviewProject(null)}
+      />
     </div>
   );
 }

@@ -1,4 +1,6 @@
 import Navbar from "@/components/navbar";
+import { AppToaster } from "@/components/app-toaster";
+import { CommandMenu } from "@/components/command-menu";
 import { LanguageProvider } from "@/components/language-provider";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 import { ScrollProgress } from "@/components/scroll-progress";
@@ -131,6 +133,8 @@ export default function RootLayout({
                 {children}
               </div>
               <Navbar />
+              <CommandMenu />
+              <AppToaster />
             </TooltipProvider>
           </LanguageProvider>
         </ThemeProvider>

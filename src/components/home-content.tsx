@@ -3,8 +3,11 @@
 
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
+import { openCommandMenu } from "@/components/command-menu";
 import { GitHubCalendarBlock } from "@/components/github-calendar";
+import { GitHubLanguagesBar } from "@/components/github-languages-bar";
 import { GitHubProjectsGrid } from "@/components/github-projects-grid";
+import { InteractiveTerminal } from "@/components/interactive-terminal";
 import { useLanguage } from "@/components/language-provider";
 import { RotatingRole } from "@/components/rotating-role";
 import CertificatesSection from "@/components/section/certificates-section";
@@ -14,9 +17,11 @@ import { getSkillIcon } from "@/components/skill-icons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import type { ProjectItem } from "@/data/github";
 import { DATA } from "@/data/resume";
+import { fireSubtleConfetti } from "@/lib/confetti";
 import {
   ArrowUpRight,
   Code2,
+  Command as CommandIcon,
   FileText,
   FolderGit2,
   GitCommitHorizontal,
@@ -26,6 +31,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import Markdown from "react-markdown";
+import { toast } from "sonner";
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -90,7 +96,7 @@ export function HomeContent({ projects }: HomeContentProps) {
             "IT Automation, Networking & Support",
           ],
           description:
-            "IT Technician focused on Web & Mobile Development (React, Next.js, React Native, TypeScript) and IT Support/Infrastructure. B.S. Information Systems senior.",
+            "IT Technician focused on Web & Mobile Development (React, Next.js, React Native, TypeScript) and IT Support/Infrastructure. B.S. in Information Systems.",
           downloadCv: "Download Resume",
           contactCta: "Get in Touch",
           statProjects: "GitHub Projects",
@@ -128,6 +134,17 @@ export function HomeContent({ projects }: HomeContentProps) {
                 <MapPin className="size-3" />
                 {copy.location}
               </span>
+              <button
+                type="button"
+                onClick={openCommandMenu}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/70 px-3 py-1 text-xs text-muted-foreground transition-colors hover:border-indigo-500/40 hover:text-foreground cursor-pointer"
+              >
+                <CommandIcon className="size-3" />
+                <span>{locale === "pt" ? "Comandos" : "Commands"}</span>
+                <kbd className="rounded bg-muted px-1 font-mono text-[10px] text-foreground/80">
+                  Ctrl+K
+                </kbd>
+              </button>
             </div>
           </BlurFade>
 
@@ -162,6 +179,14 @@ export function HomeContent({ projects }: HomeContentProps) {
                     href="/curriculo.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => {
+                      fireSubtleConfetti();
+                      toast.success(
+                        locale === "pt"
+                          ? "Abrindo currículo em PDF..."
+                          : "Opening resume PDF..."
+                      );
+                    }}
                     className="group inline-flex items-center gap-2 rounded-xl bg-primary text-primary-foreground px-4 py-2.5 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-95 shadow-xs"
                   >
                     <FileText className="size-4 transition-transform group-hover:scale-110" />
@@ -262,6 +287,12 @@ export function HomeContent({ projects }: HomeContentProps) {
         </div>
       </section>
 
+      <section id="terminal">
+        <BlurFade delay={BLUR_FADE_DELAY * 4.5}>
+          <InteractiveTerminal projectCount={projects.length} />
+        </BlurFade>
+      </section>
+
       <section id="work">
         <div className="flex min-h-0 flex-col gap-y-6">
           <BlurFade delay={BLUR_FADE_DELAY * 5}>
@@ -278,66 +309,80 @@ export function HomeContent({ projects }: HomeContentProps) {
           <BlurFade delay={BLUR_FADE_DELAY * 7}>
             <h2 className="text-xl font-bold">{copy.educationTitle}</h2>
           </BlurFade>
-          <div className="flex flex-col gap-8">
-            {DATA.education.map((education, index) => {
-              const hasHref = Boolean(education.href?.trim());
-              const rowContent = (
-                <>
-                  <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                    {education.logoUrl ? (
-                      <img
-                        src={education.logoUrl}
-                        alt={education.school}
-                        className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-card overflow-hidden object-contain flex-none"
-                      />
-                    ) : (
-                      <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
-                    )}
-                    <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-                      <div className="font-semibold leading-none flex items-center gap-2">
-                        <span>{education.school}</span>
-                        {hasHref && (
-                          <ArrowUpRight
-                            className="h-3.5 w-3.5 text-muted-foreground opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shrink-0"
-                            aria-hidden
-                          />
-                        )}
-                      </div>
-                      <div className="font-sans text-sm text-muted-foreground">
-                        {education.degree}
+          <div className="relative pl-5 sm:pl-6">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-[7px] top-3 bottom-3 w-px bg-linear-to-b from-sky-500/50 via-border to-transparent"
+            />
+            <div className="flex flex-col gap-4">
+              {DATA.education.map((education, index) => {
+                const hasHref = Boolean(education.href?.trim());
+                const isFirst = index === 0;
+                const rowContent = (
+                  <>
+                    <div className="flex items-center gap-x-3 flex-1 min-w-0">
+                      {education.logoUrl ? (
+                        <img
+                          src={education.logoUrl}
+                          alt={education.school}
+                          className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-card overflow-hidden object-contain flex-none"
+                        />
+                      ) : (
+                        <div className="size-8 md:size-10 p-1 border rounded-full shadow ring-2 ring-border bg-muted flex-none" />
+                      )}
+                      <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+                        <div className="font-semibold leading-none flex items-center gap-2">
+                          <span>{education.school}</span>
+                          {hasHref && (
+                            <ArrowUpRight
+                              className="h-3.5 w-3.5 text-muted-foreground opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 shrink-0"
+                              aria-hidden
+                            />
+                          )}
+                        </div>
+                        <div className="font-sans text-sm text-muted-foreground">
+                          {education.degree}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
-                    <span>
-                      {education.start} - {education.end}
-                    </span>
-                  </div>
-                </>
-              );
+                    <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
+                      <span>
+                        {education.start} - {education.end}
+                      </span>
+                    </div>
+                  </>
+                );
 
-              return (
-                <BlurFade
-                  key={`${education.school}-${index}`}
-                  delay={BLUR_FADE_DELAY * 8 + index * 0.05}
-                >
-                  {hasHref ? (
-                    <Link
-                      href={education.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-x-3 justify-between group rounded-xl p-2.5 -mx-2.5 transition-colors hover:bg-muted/50"
-                    >
-                      {rowContent}
-                    </Link>
-                  ) : (
-                    <div className="flex items-center gap-x-3 justify-between rounded-xl p-2.5 -mx-2.5 transition-colors hover:bg-muted/40">
-                      {rowContent}
-                    </div>
-                  )}
-                </BlurFade>
-              );
-            })}
+                return (
+                  <BlurFade
+                    key={`${education.school}-${index}`}
+                    delay={BLUR_FADE_DELAY * 8 + index * 0.05}
+                    className="relative"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute -left-[13.5px] sm:-left-[17.5px] top-6 size-2.5 rounded-full ring-4 ring-background ${
+                        isFirst ? "bg-sky-500" : "bg-muted-foreground/40"
+                      }`}
+                    />
+                    {hasHref ? (
+                      <Link
+                        href={education.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-x-3 justify-between group rounded-xl p-2.5 -mx-2.5 transition-colors hover:bg-muted/50"
+                      >
+                        {rowContent}
+                      </Link>
+                    ) : (
+                      <div className="flex items-center gap-x-3 justify-between rounded-xl p-2.5 -mx-2.5 transition-colors hover:bg-muted/40">
+                        {rowContent}
+                      </div>
+                    )}
+                  </BlurFade>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
@@ -410,6 +455,9 @@ export function HomeContent({ projects }: HomeContentProps) {
                 </Link>
               </div>
             </div>
+          </BlurFade>
+          <BlurFade delay={BLUR_FADE_DELAY * 11.5}>
+            <GitHubLanguagesBar projects={projects} />
           </BlurFade>
           <BlurFade delay={BLUR_FADE_DELAY * 12}>
             <GitHubCalendarBlock username="rafaelmm16" />

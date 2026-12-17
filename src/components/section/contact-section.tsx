@@ -3,10 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Check, Copy, MessageCircle } from "lucide-react";
+import { toast } from "sonner";
 import { Icons } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 import { DATA } from "@/data/resume";
+import { fireSubtleConfetti } from "@/lib/confetti";
 
 export default function ContactSection() {
   const { locale } = useLanguage();
@@ -19,9 +21,19 @@ export default function ContactSection() {
     try {
       await navigator.clipboard.writeText(DATA.contact.email);
       setCopied(true);
+      fireSubtleConfetti();
+      toast.success(
+        locale === "pt"
+          ? `E-mail copiado: ${DATA.contact.email}`
+          : `Email copied: ${DATA.contact.email}`
+      );
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Fallback silencioso caso clipboard não esteja disponível
+      toast.error(
+        locale === "pt"
+          ? "Não foi possível copiar o e-mail."
+          : "Could not copy email."
+      );
     }
   }
 

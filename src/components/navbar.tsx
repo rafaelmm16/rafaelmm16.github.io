@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { Command as CommandIcon } from "lucide-react";
+import { openCommandMenu } from "@/components/command-menu";
 import { LanguageToggle } from "@/components/language-toggle";
 import { useLanguage } from "@/components/language-provider";
 import { Dock, DockIcon } from "@/components/magicui/dock";
@@ -100,6 +102,32 @@ export default function Navbar() {
           orientation="vertical"
           className="h-2/3 m-auto w-px bg-border"
         />
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button
+              type="button"
+              onClick={openCommandMenu}
+              aria-label={
+                locale === "pt"
+                  ? "Abrir menu de comandos (Ctrl+K)"
+                  : "Open command menu (Ctrl+K)"
+              }
+              className="size-full"
+            >
+              <DockIcon className="rounded-3xl cursor-pointer size-full bg-background p-0 text-muted-foreground hover:text-foreground hover:bg-muted backdrop-blur-3xl border border-border transition-colors">
+                <CommandIcon className="size-full rounded-sm overflow-hidden object-contain" />
+              </DockIcon>
+            </button>
+          </TooltipTrigger>
+          <TooltipContent
+            side="top"
+            sideOffset={8}
+            className="rounded-xl bg-primary text-primary-foreground px-4 py-2 text-sm shadow-[0_10px_40px_-10px_rgba(0,0,0,0.3)] dark:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]"
+          >
+            <p>{locale === "pt" ? "Comandos (Ctrl+K)" : "Commands (⌘K)"}</p>
+            <TooltipArrow className="fill-primary" />
+          </TooltipContent>
+        </Tooltip>
         <Tooltip>
           <TooltipTrigger asChild>
             <DockIcon className="rounded-3xl cursor-pointer size-full bg-background p-0 text-muted-foreground hover:text-foreground hover:bg-muted backdrop-blur-3xl border border-border transition-colors">
