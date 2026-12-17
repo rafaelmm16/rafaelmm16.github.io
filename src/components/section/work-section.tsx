@@ -63,7 +63,7 @@ export default function WorkSection() {
           <AccordionItem
             key={itemKey}
             value={itemKey}
-            className="w-full border-b-0 grid gap-2"
+            className="w-full border-b-0 grid gap-2 rounded-xl p-2.5 -mx-2.5 transition-colors hover:bg-muted/45"
           >
             <AccordionTrigger className="hover:no-underline p-0 cursor-pointer transition-colors rounded-none group [&>svg]:hidden">
               <div className="flex items-center gap-x-3 justify-between w-full text-left">

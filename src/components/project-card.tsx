@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight, FolderGit2, GlobeIcon, Star } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { type MouseEvent, useState } from "react";
 import Markdown from "react-markdown";
 
 function ProjectMediaBanner({
@@ -21,32 +21,36 @@ function ProjectMediaBanner({
 
   if (video) {
     return (
-      <video
-        src={video}
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="w-full h-44 object-cover object-top"
-      />
+      <div className="overflow-hidden">
+        <video
+          src={video}
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-44 object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+        />
+      </div>
     );
   }
 
   if (src && !imageError) {
     return (
-      <img
-        src={src}
-        alt={alt}
-        className="w-full h-44 object-cover object-top"
-        onError={() => setImageError(true)}
-      />
+      <div className="overflow-hidden">
+        <img
+          src={src}
+          alt={alt}
+          className="w-full h-44 object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          onError={() => setImageError(true)}
+        />
+      </div>
     );
   }
 
   return (
-    <div className="w-full h-32 bg-muted/50 border-b border-border/60 relative overflow-hidden flex items-center justify-center">
+    <div className="w-full h-32 bg-linear-to-br from-muted/70 via-muted/40 to-indigo-500/5 border-b border-border/60 relative overflow-hidden flex items-center justify-center">
       <div
-        className="absolute inset-0 opacity-40 dark:opacity-25"
+        className="absolute inset-0 opacity-40 dark:opacity-25 transition-opacity duration-300 group-hover:opacity-65"
         style={{
           backgroundImage:
             "radial-gradient(var(--foreground) 1px, transparent 1px)",
@@ -57,7 +61,7 @@ function ProjectMediaBanner({
             "radial-gradient(ellipse at center, black 30%, transparent 80%)",
         }}
       />
-      <FolderGit2 className="size-8 text-muted-foreground/40 relative z-10" />
+      <FolderGit2 className="size-8 text-muted-foreground/45 relative z-10 transition-all duration-300 group-hover:scale-110 group-hover:text-indigo-500/70 dark:group-hover:text-indigo-400/80" />
     </div>
   );
 }
@@ -100,10 +104,17 @@ export function ProjectCard({
       href.trim() !== ""
   );
 
+  function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+  }
+
   return (
     <div
+      onMouseMove={handleMouseMove}
       className={cn(
-        "flex flex-col h-full border border-border bg-card rounded-xl overflow-hidden hover:ring-2 hover:ring-muted transition-all duration-200",
+        "group spotlight-card relative flex flex-col h-full border border-border/80 bg-card/85 backdrop-blur-xs rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-indigo-500/40 hover:shadow-lg hover:shadow-indigo-500/5",
         className
       )}
     >
@@ -164,7 +175,7 @@ export function ProjectCard({
               target={href?.startsWith("http") ? "_blank" : undefined}
               rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
               prefetch={false}
-              className="text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm shrink-0"
+              className="text-muted-foreground hover:text-foreground transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm shrink-0"
               aria-label={`Abrir ${title}`}
             >
               <ArrowUpRight className="h-4 w-4" aria-hidden />

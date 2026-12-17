@@ -1,6 +1,7 @@
 import Navbar from "@/components/navbar";
 import { LanguageProvider } from "@/components/language-provider";
 import { FlickeringGrid } from "@/components/magicui/flickering-grid";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
@@ -107,7 +108,14 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="light">
           <LanguageProvider>
             <TooltipProvider delayDuration={0}>
-              <div className="pointer-events-none absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">
+              <ScrollProgress />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none fixed inset-x-0 -top-40 -z-10 flex justify-center overflow-hidden blur-3xl"
+              >
+                <div className="h-85 w-170 rounded-full bg-linear-to-tr from-sky-500/15 via-indigo-500/15 to-emerald-500/15 dark:from-sky-500/20 dark:via-indigo-500/20 dark:to-emerald-500/15 opacity-80" />
+              </div>
+              <div className="pointer-events-none absolute inset-0 top-0 left-0 right-0 h-30 overflow-hidden z-0">
                 <FlickeringGrid
                   className="h-full w-full"
                   squareSize={2}

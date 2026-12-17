@@ -6,6 +6,7 @@ import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { GitHubCalendarBlock } from "@/components/github-calendar";
 import { GitHubProjectsGrid } from "@/components/github-projects-grid";
 import { useLanguage } from "@/components/language-provider";
+import { RotatingRole } from "@/components/rotating-role";
 import CertificatesSection from "@/components/section/certificates-section";
 import ContactSection from "@/components/section/contact-section";
 import WorkSection from "@/components/section/work-section";
@@ -13,7 +14,16 @@ import { getSkillIcon } from "@/components/skill-icons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import type { ProjectItem } from "@/data/github";
 import { DATA } from "@/data/resume";
-import { ArrowUpRight, FileText, Mail } from "lucide-react";
+import {
+  ArrowUpRight,
+  Code2,
+  FileText,
+  FolderGit2,
+  GitCommitHorizontal,
+  Mail,
+  MapPin,
+  Sparkles,
+} from "lucide-react";
 import Link from "next/link";
 import Markdown from "react-markdown";
 
@@ -33,14 +43,30 @@ interface HomeContentProps {
 export function HomeContent({ projects }: HomeContentProps) {
   const { locale } = useLanguage();
   const firstName = DATA.name ? DATA.name.split(" ")[0] : "Rafael";
+  const totalSkills = DATA.skillsByCategory.reduce(
+    (acc, group) => acc + group.skills.length,
+    0
+  );
 
   const copy =
     locale === "pt"
       ? {
-          greeting: `Olá, eu sou ${firstName} 👋`,
+          available: "Disponível para oportunidades",
+          location: "São Mateus, ES",
+          greetingPrefix: "Olá, eu sou ",
+          focusPrefix: "Foco em",
+          roles: [
+            "Desenvolvimento Web (Next.js & React)",
+            "Aplicativos Mobile (React Native & Expo)",
+            "Automação, Redes & Infraestrutura de TI",
+          ],
           description: DATA.description,
           downloadCv: "Baixar Currículo",
           contactCta: "Entrar em Contato",
+          statProjects: "Projetos no GitHub",
+          statSkills: "Tecnologias & Ferramentas",
+          statCommits: "Histórico de Commits",
+          statCommitsSub: "Ver linha do tempo",
           aboutTitle: "Sobre",
           summary: DATA.summary,
           workTitle: "Experiência Profissional",
@@ -54,11 +80,23 @@ export function HomeContent({ projects }: HomeContentProps) {
             "Trabalhei em diversos projetos, desde pequenas páginas web até aplicações completas. Aqui estão alguns dos meus favoritos.",
         }
       : {
-          greeting: `Hi, I'm ${firstName} 👋`,
+          available: "Open to opportunities",
+          location: "São Mateus, ES · Brazil",
+          greetingPrefix: "Hi, I'm ",
+          focusPrefix: "Focused on",
+          roles: [
+            "Web Development (Next.js & React)",
+            "Mobile Apps (React Native & Expo)",
+            "IT Automation, Networking & Support",
+          ],
           description:
             "IT Technician focused on Web & Mobile Development (React, Next.js, React Native, TypeScript) and IT Support/Infrastructure. B.S. Information Systems senior.",
           downloadCv: "Download Resume",
           contactCta: "Get in Touch",
+          statProjects: "GitHub Projects",
+          statSkills: "Technologies & Tools",
+          statCommits: "Commit History",
+          statCommitsSub: "Explore timeline",
           aboutTitle: "About",
           summary:
             "I build modern **Web** and **Mobile** applications, combining software engineering in the TypeScript, React, Next.js, and React Native (Expo) ecosystem with a strong foundation in **IT Infrastructure, Networking, and Technical Support**. Throughout my journey, I worked in technical support at Polo UAB São Mateus, team coordination at the Municipal Government, network and Active Directory administration at IFES (where I also built Python/PowerShell automation and monitoring tools), and administrative operations at Plena Benefícios.",
@@ -76,48 +114,138 @@ export function HomeContent({ projects }: HomeContentProps) {
   return (
     <main className="min-h-dvh flex flex-col gap-14 relative">
       <section id="hero">
-        <div className="mx-auto w-full max-w-2xl space-y-8">
-          <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
-            <div className="gap-2 flex flex-col order-2 md:order-1 flex-1">
+        <div className="mx-auto w-full max-w-2xl space-y-6">
+          <BlurFade delay={BLUR_FADE_DELAY * 0.5}>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300">
+                <span className="relative flex size-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+                </span>
+                {copy.available}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/50 px-3 py-1 text-xs text-muted-foreground">
+                <MapPin className="size-3" />
+                {copy.location}
+              </span>
+            </div>
+          </BlurFade>
+
+          <div className="gap-4 gap-y-6 flex flex-col md:flex-row justify-between items-start md:items-center">
+            <div className="gap-2.5 flex flex-col order-2 md:order-1 flex-1">
+              <BlurFade delay={BLUR_FADE_DELAY}>
+                <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl lg:text-5xl">
+                  {copy.greetingPrefix}
+                  <span className="bg-linear-to-r from-sky-600 via-indigo-600 to-emerald-600 dark:from-sky-400 dark:via-indigo-400 dark:to-emerald-400 bg-clip-text text-transparent animate-gradient-text">
+                    {firstName}
+                  </span>{" "}
+                  <span className="inline-block hover:rotate-12 transition-transform duration-200">
+                    👋
+                  </span>
+                </h1>
+              </BlurFade>
+              <BlurFade delay={BLUR_FADE_DELAY * 1.4}>
+                <div className="flex flex-wrap items-center gap-1.5 text-sm sm:text-base text-muted-foreground">
+                  <Sparkles className="size-3.5 text-indigo-500 dark:text-indigo-400 shrink-0" />
+                  <span>{copy.focusPrefix}</span>
+                  <RotatingRole roles={copy.roles} />
+                </div>
+              </BlurFade>
               <BlurFadeText
-                delay={BLUR_FADE_DELAY}
-                className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
-                yOffset={8}
-                text={copy.greeting}
-              />
-              <BlurFadeText
-                className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
-                delay={BLUR_FADE_DELAY}
+                className="text-muted-foreground max-w-150 text-sm sm:text-base leading-relaxed"
+                delay={BLUR_FADE_DELAY * 1.8}
                 text={copy.description}
               />
-              <BlurFade delay={BLUR_FADE_DELAY * 2}>
-                <div className="flex flex-wrap gap-2 pt-2">
+              <BlurFade delay={BLUR_FADE_DELAY * 2.2}>
+                <div className="flex flex-wrap gap-2.5 pt-2">
                   <Link
                     href="/curriculo.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-primary text-primary-foreground px-4 py-2 text-sm font-medium transition-transform active:scale-95 hover:opacity-90 shadow-xs"
+                    className="group inline-flex items-center gap-2 rounded-xl bg-primary text-primary-foreground px-4 py-2.5 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-95 shadow-xs"
                   >
-                    <FileText className="size-4" />
+                    <FileText className="size-4 transition-transform group-hover:scale-110" />
                     {copy.downloadCv}
                   </Link>
                   <Link
                     href={`mailto:${DATA.contact.email}`}
-                    className="inline-flex items-center gap-2 rounded-xl border border-border ring-2 ring-border/20 bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-muted"
+                    className="group inline-flex items-center gap-2 rounded-xl border border-border bg-card/80 backdrop-blur-xs px-4 py-2.5 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 hover:bg-muted/80 hover:border-foreground/20 active:scale-95"
                   >
-                    <Mail className="size-4" />
+                    <Mail className="size-4 transition-transform group-hover:scale-110" />
                     {copy.contactCta}
                   </Link>
                 </div>
               </BlurFade>
             </div>
             <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
-              <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
-                <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
-                <AvatarFallback>{DATA.initials || "RM"}</AvatarFallback>
-              </Avatar>
+              <div className="relative group">
+                <div
+                  aria-hidden="true"
+                  className="absolute -inset-1 rounded-full bg-linear-to-tr from-sky-500 via-indigo-500 to-emerald-500 opacity-35 blur-md transition-opacity duration-500 group-hover:opacity-65"
+                />
+                <Avatar className="relative size-24 md:size-32 border-2 border-background rounded-full shadow-lg ring-2 ring-border/60 transition-transform duration-300 group-hover:scale-[1.03]">
+                  <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
+                  <AvatarFallback>{DATA.initials || "RM"}</AvatarFallback>
+                </Avatar>
+              </div>
             </BlurFade>
           </div>
+
+          <BlurFade delay={BLUR_FADE_DELAY * 2.6}>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
+              <a
+                href="#projects"
+                className="group flex items-center gap-3 rounded-xl border border-border/80 bg-card/60 backdrop-blur-xs p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-500/40 hover:bg-card hover:shadow-sm"
+              >
+                <div className="flex size-9 items-center justify-center rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 shrink-0 transition-transform duration-200 group-hover:scale-110">
+                  <FolderGit2 className="size-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-base font-bold tabular-nums leading-tight">
+                    {projects.length}+
+                  </div>
+                  <div className="text-xs text-muted-foreground truncate">
+                    {copy.statProjects}
+                  </div>
+                </div>
+              </a>
+
+              <a
+                href="#skills"
+                className="group flex items-center gap-3 rounded-xl border border-border/80 bg-card/60 backdrop-blur-xs p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-500/40 hover:bg-card hover:shadow-sm"
+              >
+                <div className="flex size-9 items-center justify-center rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shrink-0 transition-transform duration-200 group-hover:scale-110">
+                  <Code2 className="size-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-base font-bold tabular-nums leading-tight">
+                    {totalSkills}+
+                  </div>
+                  <div className="text-xs text-muted-foreground truncate">
+                    {copy.statSkills}
+                  </div>
+                </div>
+              </a>
+
+              <Link
+                href="/commits"
+                className="group flex items-center gap-3 rounded-xl border border-border/80 bg-card/60 backdrop-blur-xs p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/40 hover:bg-card hover:shadow-sm"
+              >
+                <div className="flex size-9 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shrink-0 transition-transform duration-200 group-hover:scale-110">
+                  <GitCommitHorizontal className="size-4" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-xs font-semibold leading-tight flex items-center gap-1">
+                    <span className="truncate">{copy.statCommits}</span>
+                    <ArrowUpRight className="size-3 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+                  </div>
+                  <div className="text-xs text-muted-foreground truncate">
+                    {copy.statCommitsSub}
+                  </div>
+                </div>
+              </Link>
+            </div>
+          </BlurFade>
         </div>
       </section>
 
@@ -198,12 +326,12 @@ export function HomeContent({ projects }: HomeContentProps) {
                       href={education.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-x-3 justify-between group"
+                      className="flex items-center gap-x-3 justify-between group rounded-xl p-2.5 -mx-2.5 transition-colors hover:bg-muted/50"
                     >
                       {rowContent}
                     </Link>
                   ) : (
-                    <div className="flex items-center gap-x-3 justify-between">
+                    <div className="flex items-center gap-x-3 justify-between rounded-xl p-2.5 -mx-2.5 transition-colors hover:bg-muted/40">
                       {rowContent}
                     </div>
                   )}
@@ -241,9 +369,9 @@ export function HomeContent({ projects }: HomeContentProps) {
                         return (
                           <div
                             key={skill}
-                            className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-3.5 flex items-center gap-2"
+                            className="group border bg-card/70 border-border/80 ring-1 ring-border/20 rounded-xl h-8.5 w-fit px-3.5 flex items-center gap-2 transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-500/40 hover:bg-card hover:shadow-xs"
                           >
-                            <SkillIcon className="size-4 rounded-xs overflow-hidden object-contain shrink-0 text-muted-foreground" />
+                            <SkillIcon className="size-4 rounded-xs overflow-hidden object-contain shrink-0 text-muted-foreground transition-transform duration-200 group-hover:scale-110 group-hover:text-foreground" />
                             <span className="text-foreground text-sm font-medium">
                               {skill}
                             </span>

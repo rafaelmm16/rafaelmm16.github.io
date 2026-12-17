@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { motion } from "motion/react";
 import { useLanguage } from "@/components/language-provider";
 import BlurFade from "@/components/magicui/blur-fade";
 import { Icons } from "@/components/icons";
@@ -127,33 +128,40 @@ export function GitHubProjectsGrid({
     <div className="flex flex-col gap-5 w-full">
       {availableCategories.length > 1 && (
         <div className="flex flex-wrap items-center justify-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => setSelectedCategory("all")}
-            className={cn(
-              "text-xs font-medium px-3 py-1.5 rounded-xl border transition-colors cursor-pointer",
-              selectedCategory === "all"
-                ? "bg-primary text-primary-foreground border-primary"
-                : "bg-background text-muted-foreground border-border hover:text-foreground hover:bg-muted"
-            )}
-          >
-            {categoryLabels.all} ({projects.length})
-          </button>
-          {availableCategories.map(({ key, count }) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => setSelectedCategory(key)}
-              className={cn(
-                "text-xs font-medium px-3 py-1.5 rounded-xl border transition-colors cursor-pointer",
-                selectedCategory === key
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "bg-background text-muted-foreground border-border hover:text-foreground hover:bg-muted"
-              )}
-            >
-              {categoryLabels[key]} ({count})
-            </button>
-          ))}
+          {[
+            { key: "all" as const, label: categoryLabels.all, count: projects.length },
+            ...availableCategories.map(({ key, count }) => ({
+              key,
+              label: categoryLabels[key],
+              count,
+            })),
+          ].map(({ key, label, count }) => {
+            const isActive = selectedCategory === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setSelectedCategory(key)}
+                className={cn(
+                  "relative text-xs font-medium px-3.5 py-1.5 rounded-xl border transition-colors cursor-pointer",
+                  isActive
+                    ? "text-primary-foreground border-transparent"
+                    : "bg-background/80 text-muted-foreground border-border hover:text-foreground hover:bg-muted/70"
+                )}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="project-category-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-xl bg-primary shadow-xs"
+                  />
+                )}
+                <span className="relative z-10">
+                  {label} ({count})
+                </span>
+              </button>
+            );
+          })}
         </div>
       )}
 
