@@ -192,7 +192,7 @@ export function InteractiveTerminal({ projectCount }: { projectCount: number }) 
               </div>
               <div className="pl-4 space-y-0.5 text-zinc-400">
                 {entry.output.map((line, i) => (
-                  <div key={i} className="break-words">
+                  <div key={i} className="wrap-break-word">
                     {line}
                   </div>
                 ))}
