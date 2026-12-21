@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -53,6 +53,19 @@ jobs:
 
       - name: Install dependencies 📦
         run: pnpm install --frozen-lockfile
+
+      - name: Record sync metadata 🔄
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          SYNC_TIME=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          printf '{\n  "lastSyncedAt": "%s",\n  "trigger": "%s"\n}\n' "$SYNC_TIME" "${{ github.event_name }}" > public/sync-meta.json
+          git config user.name "rafaelmm16"
+          git config user.email "rafael.merlomendes@gmail.com"
+          git add public/sync-meta.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: sync GitHub portfolio data ($SYNC_TIME)"
+            git push origin HEAD:main
+          fi
 
       - name: Build 🏗️
         env:
