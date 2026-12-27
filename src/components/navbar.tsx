@@ -112,7 +112,7 @@ export default function Navbar() {
                   ? "Abrir menu de comandos (Ctrl+K)"
                   : "Open command menu (Ctrl+K)"
               }
-              className="size-full"
+              className="flex rounded-full"
             >
               <DockIcon className="rounded-3xl cursor-pointer size-full bg-background p-0 text-muted-foreground hover:text-foreground hover:bg-muted backdrop-blur-3xl border border-border transition-colors">
                 <CommandIcon className="size-full rounded-sm overflow-hidden object-contain" />

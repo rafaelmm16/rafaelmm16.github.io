@@ -46,10 +46,10 @@ export default function WorkSection() {
   const defaultOpenKey = DATA.work[0] ? `${DATA.work[0].company}-0` : undefined;
 
   return (
-    <div className="relative pl-5 sm:pl-6">
+    <div className="relative pl-6 sm:pl-7">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-[7px] top-3 bottom-3 w-px bg-linear-to-b from-indigo-500/50 via-border to-transparent"
+        className="pointer-events-none absolute left-2 top-3 bottom-3 w-px -translate-x-1/2 bg-linear-to-b from-indigo-500/50 via-border to-transparent"
       />
       <Accordion
         type="single"
@@ -69,12 +69,12 @@ export default function WorkSection() {
             <AccordionItem
               key={itemKey}
               value={itemKey}
-              className="relative w-full border-b-0 grid gap-2 rounded-xl p-2.5 -mx-2.5 transition-colors hover:bg-muted/45"
+              className="relative border-b-0 grid gap-2 rounded-xl p-2.5 -mx-2.5 transition-colors hover:bg-muted/45"
             >
               <span
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute -left-[13.5px] sm:-left-[17.5px] top-6 flex size-2.5 items-center justify-center rounded-full ring-4 ring-background",
+                  "pointer-events-none absolute -left-1.5 sm:-left-2.5 top-6 z-10 flex size-2.5 -translate-x-1/2 items-center justify-center rounded-full ring-4 ring-background",
                   isCurrent
                     ? "bg-emerald-500"
                     : "bg-muted-foreground/40"

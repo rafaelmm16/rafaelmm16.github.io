@@ -309,10 +309,10 @@ export function HomeContent({ projects }: HomeContentProps) {
           <BlurFade delay={BLUR_FADE_DELAY * 7}>
             <h2 className="text-xl font-bold">{copy.educationTitle}</h2>
           </BlurFade>
-          <div className="relative pl-5 sm:pl-6">
+          <div className="relative pl-6 sm:pl-7">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-1.75 top-3 bottom-3 w-px bg-linear-to-b from-sky-500/50 via-border to-transparent"
+              className="pointer-events-none absolute left-2 top-3 bottom-3 w-px -translate-x-1/2 bg-linear-to-b from-sky-500/50 via-border to-transparent"
             />
             <div className="flex flex-col gap-4">
               {DATA.education.map((education, index) => {
@@ -361,7 +361,7 @@ export function HomeContent({ projects }: HomeContentProps) {
                   >
                     <span
                       aria-hidden="true"
-                      className={`pointer-events-none absolute left-[-13.5px] sm:left-[-17.5px] top-6 size-2.5 rounded-full ring-4 ring-background ${
+                      className={`pointer-events-none absolute -left-4 sm:-left-5 top-6 z-10 size-2.5 -translate-x-1/2 rounded-full ring-4 ring-background ${
                         isFirst ? "bg-sky-500" : "bg-muted-foreground/40"
                       }`}
                     />
