@@ -23,6 +23,7 @@ import {
   Sun,
   Terminal,
   User,
+  Wallet,
 } from "lucide-react";
 import { Icons } from "@/components/icons";
 import { useLanguage } from "@/components/language-provider";
@@ -209,6 +210,13 @@ export function CommandMenu() {
                   >
                     <FolderGit2 className="size-4 text-muted-foreground" />
                     {locale === "pt" ? "Projetos" : "Projects"}
+                  </Command.Item>
+                  <Command.Item
+                    onSelect={() => navigateToSection("#finance-os")}
+                    className={itemClass}
+                  >
+                    <Wallet className="size-4 text-muted-foreground" />
+                    Finance OS (Finance-SOS)
                   </Command.Item>
                   <Command.Item
                     onSelect={() => runAndClose(() => router.push("/commits"))}

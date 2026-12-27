@@ -12,9 +12,11 @@ import { useLanguage } from "@/components/language-provider";
 import { RotatingRole } from "@/components/rotating-role";
 import CertificatesSection from "@/components/section/certificates-section";
 import ContactSection from "@/components/section/contact-section";
+import FinanceOsSection from "@/components/section/finance-os-section";
 import WorkSection from "@/components/section/work-section";
 import { getSkillIcon } from "@/components/skill-icons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import type { FinanceOsRepoItem } from "@/data/finance-os";
 import type { ProjectItem } from "@/data/github";
 import { DATA } from "@/data/resume";
 import { fireSubtleConfetti } from "@/lib/confetti";
@@ -44,9 +46,10 @@ const SKILL_CATEGORY_EN: Record<string, string> = {
 
 interface HomeContentProps {
   projects: ProjectItem[];
+  financeOsRepos: FinanceOsRepoItem[];
 }
 
-export function HomeContent({ projects }: HomeContentProps) {
+export function HomeContent({ projects, financeOsRepos }: HomeContentProps) {
   const { locale } = useLanguage();
   const firstName = DATA.name ? DATA.name.split(" ")[0] : "Rafael";
   const totalSkills = DATA.skillsByCategory.reduce(
@@ -496,6 +499,11 @@ export function HomeContent({ projects }: HomeContentProps) {
           />
         </div>
       </section>
+
+      <FinanceOsSection
+        initialRepos={financeOsRepos}
+        blurFadeDelay={BLUR_FADE_DELAY}
+      />
 
       <BlurFade delay={BLUR_FADE_DELAY * 14}>
         <CertificatesSection />
